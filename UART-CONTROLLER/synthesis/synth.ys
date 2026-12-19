@@ -1,0 +1,25 @@
+# Yosys Synthesis Check Script for UART Controller
+# Run from repository root: yosys -s synthesis/synth.ys
+
+read_verilog -Irtl rtl/baud_generator.v
+read_verilog -Irtl rtl/uart_rx_sync.v
+read_verilog -Irtl rtl/uart_tx.v
+read_verilog -Irtl rtl/uart_rx.v
+read_verilog -Irtl rtl/uart_fifo.v
+read_verilog -Irtl rtl/uart_top.v
+
+# Check hierarchy and elaboration with default 50 MHz / 115200 8N1 config
+hierarchy -check -top uart_top
+
+# Convert behavioral constructs to generic netlist and optimize
+proc; opt; fsm; opt; memory; opt
+
+# Check for inferred latches (must be zero)
+select -assert-none t:$dlatch*
+
+# Generic gate-level synthesis and resource summary
+techmap; opt
+stat
+
+# Optional iCE40 FPGA target synthesis (uncomment if targeting Lattice iCE40):
+# synth_ice40 -top uart_top -json simulation/build/uart_top_ice40.json

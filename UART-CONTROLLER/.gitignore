@@ -1,0 +1,16 @@
+# Simulation and build artifacts
+simulation/build/
+*.vvp
+*.vcd
+*.fst
+*.ghw
+*.log
+*.json
+*.asc
+*.bin
+*.rpt
+
+# Editor / OS
+.DS_Store
+*.swp
+*~

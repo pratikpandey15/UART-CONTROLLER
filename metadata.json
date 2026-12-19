@@ -1,0 +1,6 @@
+{
+  "name": "UART Controller Workbench",
+  "description": "Parameterized Verilog-2001 UART Controller RTL design, cycle-accurate loopback simulator, waveform analyzer, self-checking verification suite, and repository exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
